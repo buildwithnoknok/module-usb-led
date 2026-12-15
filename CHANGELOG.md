@@ -4,11 +4,11 @@ Newest first. One entry per version bump, written in the same commit as the bump
 `## <version> - <date>` then `- DEV-xx - what changed and why. Breaking: yes/no.`
 Convention: Confluence "Development Conventions" (SD space, page 120160257).
 
-## 1.9.0 - 2026-12-16
+## 1.9.0 - 2026-12-15
 
 - DEV-102 - watchdog-aware app (ADR-017, three strikes for USB modules). New 20-byte app header at app base `+0x200` (`NKA1`, `V203`, layout 4, version, flags bit 0 = watchdog-aware; placed by `app.ld`, which also ASSERTs the 1 KB vector-table alignment and now ends the app region at `0x7E00`, the layout-4 control block). The main loop kicks the IWDG on every pass and clears the attempt cell `0x200027FC` after 5 s of normal running. On USB stage-1 2.1.0 the module is then protected: a version that crashes or hangs early is booted three times and the module waits in its bootloader (PID `0x4E42`) for the brain's rescue instead of needing SWD. On stage-1 2.0.0 / 1.1.0 nothing changes (the IWDG is never started there). Test-only build flag `TEST_HANG_AT_BOOT` (never released) hangs before the first kick, for the bench. Bench 15 Dec 2026 (rig3, 8x cdab5ff1... on USB bootloader 1.x, written through the bootloader like a brain OTA): 60/60 alive over 60 s, 30/30 after a J2 power cut. On bootloader 1.x and stage-1 2.0.0 the watchdog is never started, so the app runs exactly like 1.8.3; the three strikes need stage-1 2.1.0 (layout 4, DEV-380). Breaking: no.
 
-## Full image - 2026-12-16
+## Full image - 2026-12-15
 
 - DEV-102 - `firmware/bin/usb_leds_full.bin` rebuilt with app 1.9.0 (still USB bootloader 1.1.0, old layout; `firmware/full.json`, bootloader label corrected by hand to 1.1.0, tool fix in DEV-380). Breaking: no.
 

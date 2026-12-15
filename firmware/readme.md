@@ -42,7 +42,7 @@ A *constant* solid-white means the firmware is **not** running (old/failed flash
 
 ## Firmware Change Record
 
-### v1.9.0 — watchdog-aware (current) — 2026-12-16 (DEV-102, ADR-017)
+### v1.9.0 — watchdog-aware (current) — 2026-12-15 (DEV-102, ADR-017)
 - App header at app base `+0x200` (`NKA1`, `V203`, layout 4, version, flags bit 0 = watchdog-aware), placed by `app.ld`.
 - The main loop kicks the IWDG every pass and marks the app healthy (clears `0x200027FC`) after 5 s.
 - With USB stage-1 2.1.0 a release that crashes or hangs early is booted three times, then the module waits in its
