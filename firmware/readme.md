@@ -42,7 +42,14 @@ A *constant* solid-white means the firmware is **not** running (old/failed flash
 
 ## Firmware Change Record
 
-### v1.8.3 — glitch-free LED frames (current) — released 2026-11-19 (DEV-269)
+### v1.9.0 — watchdog-aware (current) — 2026-12-16 (DEV-102, ADR-017)
+- App header at app base `+0x200` (`NKA1`, `V203`, layout 4, version, flags bit 0 = watchdog-aware), placed by `app.ld`.
+- The main loop kicks the IWDG every pass and marks the app healthy (clears `0x200027FC`) after 5 s.
+- With USB stage-1 2.1.0 a release that crashes or hangs early is booted three times, then the module waits in its
+  bootloader (PID `0x4E42`) and the brain reflashes it: no SWD needed. On older stage-1 versions nothing changes.
+- Bench: DEV-102 (rig3, PicoHub + Pico 2 W). Details: `module-USB-bootloader` README "Three strikes".
+
+### v1.8.3 — glitch-free LED frames — released 2026-11-19 (DEV-269)
 - **Hardened the LED output** the same way as the LEDs 16x 2.2.2 (DEV-78): timer compare
   preload on, every frame starts from a stopped bit timer with a leading low slot, and
   interrupts are off for the ~0.4 ms of the frame. Before, the DMA was armed while the bit

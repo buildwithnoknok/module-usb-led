@@ -6,13 +6,13 @@
   "file": "firmware/bin/usb_leds_full.bin",
   "flash_at": "0x08000000",
   "size": 32768,
-  "crc32": "176d1f10",
+  "crc32": "3e9f2edb",
   "app": {
     "source": "firmware/bin/noknok_leds.bin",
-    "version": "1.8.3",
+    "version": "1.9.0",
     "offset": "0x2000",
-    "size": 6416,
-    "crc32": "db6cc707"
+    "size": 6780,
+    "crc32": "59cb8360"
   },
   "bootloader": [
     {
